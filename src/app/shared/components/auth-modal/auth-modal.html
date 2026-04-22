@@ -1,0 +1,62 @@
+@if (store.showAuthModal()) {
+  <div class="modal-shell" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ store.authModalType() === 'login' ? 'Iniciar Sesion' : 'Crear Cuenta' }}</h2>
+        <button type="button" class="menu-toggle" (click)="close()">X</button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="submit()">
+        @if (store.error()) {
+          <div class="form-error">{{ store.error() }}</div>
+        }
+
+        @if (store.authModalType() === 'register') {
+          <label>
+            <span>Nombre completo</span>
+            <input type="text" name="name" [(ngModel)]="registerForm.name" />
+          </label>
+        }
+
+        @if (store.authModalType() === 'login') {
+          <label>
+            <span>Correo electronico</span>
+            <input type="email" name="login-email" [(ngModel)]="loginForm.email" />
+          </label>
+
+          <label>
+            <span>Contrasena</span>
+            <input type="password" name="login-password" [(ngModel)]="loginForm.password" />
+          </label>
+        } @else {
+          <label>
+            <span>Correo electronico</span>
+            <input type="email" name="register-email" [(ngModel)]="registerForm.email" />
+          </label>
+
+          <label>
+            <span>Contrasena</span>
+            <input type="password" name="register-password" [(ngModel)]="registerForm.password" />
+          </label>
+
+          <label>
+            <span>Confirmar contrasena</span>
+            <input type="password" name="confirmPassword" [(ngModel)]="registerForm.confirmPassword" />
+          </label>
+        }
+
+        <button class="button button-primary button-block" type="submit" [disabled]="store.loading()">
+          {{ store.loading() ? 'Cargando...' : store.authModalType() === 'login' ? 'Iniciar Sesion' : 'Crear Cuenta' }}
+        </button>
+
+        <button class="link-button centered" type="button" (click)="switchType()">
+          {{
+            store.authModalType() === 'login'
+              ? 'No tienes cuenta? Registrate aqui'
+              : 'Ya tienes cuenta? Inicia sesion'
+          }}
+        </button>
+      </form>
+    </div>
+  </div>
+}

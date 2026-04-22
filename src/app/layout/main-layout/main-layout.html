@@ -1,0 +1,110 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/" (click)="$event.preventDefault()">
+        <span class="brand-mark">C</span>
+        <span class="brand-text">{{ store.brand }}</span>
+      </a>
+
+      <nav class="desktop-nav">
+        @if (store.isAuthenticated()) {
+          <div class="user-chip">Hola, {{ store.user()?.name }}</div>
+          <button class="button button-ghost" type="button" (click)="store.logout()">Salir</button>
+        } @else {
+          <button class="button button-ghost" type="button" (click)="store.openAuthModal('login')">
+            Iniciar sesion
+          </button>
+          <button class="button button-primary" type="button" (click)="store.openAuthModal('register')">
+            Registrarse
+          </button>
+        }
+
+        <button class="cart-pill" type="button" aria-label="Carrito">
+          Pedido
+          @if (store.cartCount() > 0) {
+            <span class="cart-count">{{ store.cartCount() }}</span>
+          }
+        </button>
+      </nav>
+
+      <div class="mobile-nav">
+        <button class="cart-pill" type="button" aria-label="Carrito">
+          Pedido
+          @if (store.cartCount() > 0) {
+            <span class="cart-count">{{ store.cartCount() }}</span>
+          }
+        </button>
+        <button class="menu-toggle" type="button" (click)="store.toggleMobileMenu()">
+          {{ store.mobileMenuOpen() ? 'Cerrar' : 'Menu' }}
+        </button>
+      </div>
+    </div>
+
+    @if (store.mobileMenuOpen()) {
+      <div class="container mobile-panel">
+        @if (store.isAuthenticated()) {
+          <div class="user-chip">Hola, {{ store.user()?.name }}</div>
+          <button class="button button-ghost button-block" type="button" (click)="store.logout()">
+            Salir
+          </button>
+        } @else {
+          <button class="button button-ghost button-block" type="button" (click)="store.openAuthModal('login')">
+            Iniciar sesion
+          </button>
+          <button class="button button-primary button-block" type="button" (click)="store.openAuthModal('register')">
+            Registrarse
+          </button>
+        }
+      </div>
+    }
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark">C</span>
+          <span class="brand-text">{{ store.brand }}</span>
+        </div>
+        <p>
+          Restaurante de comida casera colombiana. Los mejores almuerzos con sabor a hogar.
+        </p>
+      </div>
+
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li>WhatsApp: 301 622 1347</li>
+          <li>Colombia</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Horarios</h3>
+        <ul>
+          <li>Lunes a Viernes: 11:00 AM - 3:00 PM</li>
+          <li>Sabados: 11:00 AM - 2:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      &copy; 2026 Caseritos Restaurante. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    [href]="'https://wa.me/' + store.whatsappNumber"
+    target="_blank"
+    rel="noopener"
+  >
+    WA
+  </a>
+
+  <app-auth-modal />
+</div>

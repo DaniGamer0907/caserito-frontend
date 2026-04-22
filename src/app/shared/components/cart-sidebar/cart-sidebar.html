@@ -1,0 +1,44 @@
+<aside class="cart-card">
+  <div class="cart-header">
+    <h3>Tu Pedido</h3>
+    @if (store.isAuthenticated() && store.cart().length > 0) {
+      <button class="link-button" type="button" (click)="store.clearCart()">Vaciar</button>
+    }
+  </div>
+
+  @if (!store.isAuthenticated()) {
+    <p class="empty-state">Inicia sesion para agregar productos a tu pedido.</p>
+  } @else if (store.cart().length === 0) {
+    <div class="empty-state">
+      <strong>Tu carrito esta vacio.</strong>
+      <span>Agrega un delicioso almuerzo para continuar.</span>
+    </div>
+  } @else {
+    <div class="cart-items">
+      @for (item of store.cart(); track item.id) {
+        <div class="cart-item">
+          <div class="cart-copy">
+            <h4>{{ item.menuItem.name }}</h4>
+            <p>{{ item.selectedProtein }}</p>
+            <strong>{{ store.formatPrice(item.menuItem.price * item.quantity) }}</strong>
+          </div>
+
+          <div class="qty-controls">
+            <button type="button" (click)="store.updateQuantity(item.id, item.quantity - 1)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="store.updateQuantity(item.id, item.quantity + 1)">+</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <strong>{{ store.formatPrice(store.cartTotal()) }}</strong>
+    </div>
+
+    <button class="button button-whatsapp button-block" type="button" (click)="store.submitWhatsAppOrder()">
+      Pedir por WhatsApp
+    </button>
+  }
+</aside>
