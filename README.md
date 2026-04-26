@@ -93,32 +93,3 @@ Chequeo de TypeScript sin emitir archivos:
 node ./node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
 ```
 
-## Generacion de codigo
-
-Ejemplos con Angular CLI:
-
-```bash
-npx ng generate component shared/components/example-card --standalone
-npx ng generate service core/services/example --skip-tests
-npx ng generate component features/dashboard/dashboard --standalone
-```
-
-En PowerShell restringido:
-
-```bash
-npx.cmd ng generate component shared/components/example-card --standalone
-```
-
-## Preparado para GitHub
-
-El proyecto ya incluye `.gitignore` para Angular y Node. Flujo recomendado:
-
-```bash
-git init -b main
-git add .
-git commit -m "Initial Angular version of Caseritos"
-git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
-git push -u origin main
-```
-
-Si el repositorio remoto ya existe y quieres reemplazar el historial local, revisa primero el estado del remoto antes de hacer push.
